@@ -1,0 +1,6 @@
+# native test binary
+/test_keyer
+*.o
+
+# harness run log
+/cc-run.log
