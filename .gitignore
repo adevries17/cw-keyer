@@ -4,3 +4,7 @@
 
 # harness run log
 /cc-run.log
+
+
+# rust
+**/target
