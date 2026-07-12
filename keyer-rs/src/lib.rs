@@ -68,7 +68,8 @@ pub struct Keyer {
 }
 
 impl Keyer {
-    pub fn new(cfg: KeyerConfig) -> Self {
+    #[must_use]
+    pub fn new(cfg: &KeyerConfig) -> Self {
         Keyer {
             wpm: cfg.wpm,
             mode: cfg.mode,
@@ -182,6 +183,7 @@ impl Keyer {
         }
     }
 
+    #[must_use]
     pub fn key_down(&self) -> bool {
         self.key_down
     }
@@ -190,7 +192,7 @@ impl Keyer {
 
     fn dit_len(&self) -> u32 {
         let d = if self.wpm != 0 {
-            1200u32 / self.wpm as u32
+            1200u32 / u32::from(self.wpm)
         } else {
             1200
         };
@@ -322,7 +324,7 @@ mod tests {
 
     /// Create a Keyer with the given mode at 20 wpm.
     fn make_keyer(mode: KeyerMode) -> Keyer {
-        Keyer::new(KeyerConfig { mode, wpm: 20 })
+        Keyer::new(&KeyerConfig { mode, wpm: 20 })
     }
 
     /// Add a pulse (down at `t`, up at `t + dur`) to an expected edge list.
