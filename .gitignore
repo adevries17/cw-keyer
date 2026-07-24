@@ -4,3 +4,7 @@
 
 # harness run log
 /cc-run.log
+
+# rust port (keyer-rs/)
+/keyer-rs/target
+/keyer-rs/Cargo.lock

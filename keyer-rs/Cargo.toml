@@ -1,0 +1,15 @@
+[package]
+name = "cw-keyer"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.97"
+description = "Hardware-agnostic CW iambic/bug keyer core (no_std, zero deps)"
+repository = "https://github.com/ki9ng/cw-keyer"
+license = "GPL-3.0-or-later"
+keywords = ["cw", "morse", "keyer", "iambic", "no_std"]
+categories = ["embedded", "no-std"]
+
+[lib]
+name = "cw_keyer"
+
+[dependencies]
